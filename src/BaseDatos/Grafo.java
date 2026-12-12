@@ -1,5 +1,9 @@
 package BaseDatos;
 
+/**
+ *
+ * @author Isaac Fallas
+ */
 public class Grafo {
 
     private final String[] centros;
