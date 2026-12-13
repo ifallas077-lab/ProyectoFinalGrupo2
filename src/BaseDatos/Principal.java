@@ -9,9 +9,10 @@ package BaseDatos;
  * @author Isaac Fallas
  */
 public class Principal { //Clase principal: solo arranca el menu; la logica esta en MenuConsola
+
     public void main(String[] args) {
-      MenuConsola menu = new MenuConsola();
-      menu.iniciar();
-     
+        MenuConsola menu = new MenuConsola();
+        menu.iniciar();
+
     }
 }
