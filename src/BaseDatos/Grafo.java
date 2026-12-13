@@ -179,6 +179,64 @@ public class Grafo {
         return limpiarFlecha(recorrido);
     }
 
+    // Prim: arbol de expansion minima partiendo de un centro.
+    public String prim(String inicio) {
+        int origen = indiceDe(inicio);
+        if (origen == -1) {
+            return "El centro " + inicio + " no existe.";
+        }
+
+        boolean[] enArbol = new boolean[cantidadCentros];
+        int[] costo = new int[cantidadCentros];   // menor costo conocido para unir cada centro
+        int[] padre = new int[cantidadCentros];   // centro del arbol al que se conecta
+        for (int i = 0; i < cantidadCentros; i++) {
+            costo[i] = Integer.MAX_VALUE;
+            padre[i] = -1;
+        }
+        costo[origen] = 0;
+
+        String aristas = "";
+        int total = 0;
+        int unidos = 0;
+
+        for (int k = 0; k < cantidadCentros; k++) {
+            // Elige el centro fuera del arbol con menor costo de conexion.
+            int actual = -1;
+            for (int v = 0; v < cantidadCentros; v++) {
+                if (!enArbol[v] && costo[v] != Integer.MAX_VALUE
+                        && (actual == -1 || costo[v] < costo[actual])) {
+                    actual = v;
+                }
+            }
+            if (actual == -1) {
+                break; // los centros restantes no son alcanzables
+            }
+
+            enArbol[actual] = true;
+            unidos++;
+            if (padre[actual] != -1) {
+                aristas += centros[padre[actual]] + " - " + centros[actual]
+                        + " : " + costo[actual] + " km\n";
+                total += costo[actual];
+            }
+
+            // Actualiza el costo de los vecinos que aun no estan en el arbol.
+            for (int v = 0; v < cantidadCentros; v++) {
+                if (matriz[actual][v] > 0 && !enArbol[v] && matriz[actual][v] < costo[v]) {
+                    costo[v] = matriz[actual][v];
+                    padre[v] = actual;
+                }
+            }
+        }
+
+        String resultado = aristas + "Costo total de la red: " + total + " km";
+        if (unidos < cantidadCentros) {
+            resultado += "\nAviso: el grafo no es conexo, solo se conectaron "
+                    + unidos + " de " + cantidadCentros + " centros.";
+        }
+        return resultado;
+    }
+
     private String limpiarFlecha(String texto) {
         if (texto.endsWith(" -> ")) {
             return texto.substring(0, texto.length() - 4);
@@ -207,6 +265,9 @@ public class Grafo {
 
         System.out.println("\n--- DFS desde San Jose (usa pila) ---");
         System.out.println(grafo.dfs("San Jose"));
+        
+        System.out.println("\n--- Arbol de expansion minima (Prim desde San Jose) ---");
+        System.out.println(grafo.prim("San Jose"));
 
         System.out.println("\n--- Validaciones ---");
         grafo.agregarCentro("Heredia");
