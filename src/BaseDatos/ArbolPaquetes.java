@@ -37,7 +37,6 @@ public class ArbolPaquetes {
 
         return actual;
     }
-//Busca el codigo
 
     public Paquete buscar(int codigo) {
         return buscarRecu(raiz, codigo);
@@ -60,6 +59,22 @@ public class ArbolPaquetes {
 
         }
         return buscarRecu(actual.getDerecho(), codigo);
+
+    }
+
+    public void mostrarPostOrden() {
+        postorden(raiz);
+
+    }
+
+    private void postorden(NodoArbol actual) {
+        if (actual == null) {
+            return;
+
+        }
+        postorden(actual.getIzquierdo());
+        postorden(actual.getDerecho());
+        System.out.println(actual.getDato());
 
     }
 
