@@ -82,4 +82,27 @@ public class DatosPrueba {
     }    
     
     
+    public static Grafo crearGrafo() {
+        Grafo grafo = new Grafo(10);
+
+        grafo.agregarCentro("San Jose");
+        grafo.agregarCentro("Heredia");
+        grafo.agregarCentro("Alajuela");
+        grafo.agregarCentro("Cartago");
+        grafo.agregarCentro("Puntarenas");
+        grafo.agregarCentro("Limon");
+
+        grafo.agregarRuta("San Jose", "Heredia", 11);
+        grafo.agregarRuta("San Jose", "Alajuela", 20);
+        grafo.agregarRuta("San Jose", "Cartago", 25);
+        grafo.agregarRuta("Heredia", "Alajuela", 13);
+        grafo.agregarRuta("Alajuela", "Puntarenas", 95);
+        grafo.agregarRuta("San Jose", "Puntarenas", 115);
+        grafo.agregarRuta("Cartago", "Limon", 140);
+        grafo.agregarRuta("San Jose", "Limon", 160);
+        grafo.agregarRuta("Heredia", "Cartago", 30);
+
+        return grafo;
+    }
+
 }
