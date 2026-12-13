@@ -20,6 +20,9 @@ public class MenuConsola {
 
     // Historial de despachos, en orden LIFO.
     private final PilaOperaciones pila = new PilaOperaciones();
+    
+    // Grafo de centros de distribucion con sus rutas.
+    private final Grafo grafo = DatosPrueba.crearGrafo();
 
     // Muestra el menu y repite hasta que se elija salir 
     public void iniciar() {
@@ -62,7 +65,10 @@ public class MenuConsola {
                     break;
                 case 11:
                     retirarUltimaOperacion();
-                    break;    
+                    break; 
+                case 12:
+                    mostrarArbolExpansionMinima();
+                    break;
                 case 0:
                     System.out.println("Saliendo del sistema......");
                     break;
@@ -86,6 +92,7 @@ public class MenuConsola {
         System.out.println("9. Despachar siguiente paquete");
         System.out.println("10. Consultar ultima operacion");
         System.out.println("11. Retirar ultima operacion del historial");
+        System.out.println("12. Arbol de expansion minima (Prim)");
         
                
         
@@ -253,7 +260,12 @@ public class MenuConsola {
         System.out.println(pila.pop());
     }
     
-    
+    // Muestra la red de costo minimo entre los centros (Prim).
+    private void mostrarArbolExpansionMinima() {
+        String inicio = leerTexto("Centro de inicio: ");
+        System.out.println("--- Arbol de expansion minima ---");
+        System.out.println(grafo.prim(inicio));
+    }    
        
     //Lectura segura del teclado
     private int leerEntero(String mensaje) {
