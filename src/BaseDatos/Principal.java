@@ -10,7 +10,7 @@ package BaseDatos;
  */
 public class Principal { //Clase principal: solo arranca el menu; la logica esta en MenuConsola
 
-    public void main(String[] args) {
+    public static void main(String[] args) {
         MenuConsola menu = new MenuConsola();
         menu.iniciar();
 

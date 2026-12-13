@@ -28,15 +28,17 @@ public class ListaPaquetes {
     public void mostrar() {
         Nodo actual = primero;
         while (actual != null) {
-            System.out.print(actual.getDato() + " -> ");
+            System.out.println(actual.getDato());
+            System.out.println("-------------------------");
+            System.out.println();
             actual = actual.getSiguiente();
         }
 
-        System.out.println("null");
     }
+
     //METODOS DE ELIMINAR Y RECUPERAR
     public boolean eliminar(int codigo) { // Eliminar Paquete
-        
+
         if (estaVacia()) { // Lista vacía
             System.out.println("LA LISTA ESTA VACIA");
             return false;
@@ -64,14 +66,15 @@ public class ListaPaquetes {
         System.out.println("EL CODIGO DEL PAQUETE NO ESTA EN LA LISTA");
         return false;
     }
+
     // buscar paquete
     public Paquete buscar(int codigo) {
         Nodo actual = primero;
-        while (actual !=null) {
-            if (actual.getDato() != null && actual.getDato().getCodigo() == codigo){
+        while (actual != null) {
+            if (actual.getDato() != null && actual.getDato().getCodigo() == codigo) {
                 return actual.getDato();
             }
-            actual =actual.getSiguiente();
+            actual = actual.getSiguiente();
         }
         return null;
     }

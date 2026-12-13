@@ -146,13 +146,13 @@ public class Paquete {
     
     @Override
     public String toString() {
-        return "Codigo: " + codigo
-                + " | Destinatario: " + destinatario
-                + " | Origen: " + centroOrigen
-                + " | Destino: " + centroDestino
-                + " | Peso: " + peso
-                + " | Prioridad: " + prioridad
-                + " | Estado: " + estado;
+        return "  Codigo: " + codigo
+                + "\n  Destinatario: " + destinatario
+                + "\n  Origen: " + centroOrigen
+                + "\n  Destino: " + centroDestino
+                + "\n  Peso: " + peso
+                + "\n  Prioridad: " + prioridad
+                + "\n  Estado: " + estado;
     }
     
     

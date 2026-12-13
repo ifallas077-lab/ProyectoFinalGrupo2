@@ -94,7 +94,9 @@ public class MenuConsola {
 
     private void registrarPaquete() { 
         //Pide los datos, valida que el codigo no exista y agrega el paquete a la lista.
+        System.out.println();
         System.out.println("--- Registrar paquete ---");
+        System.out.println();
         int codigo = leerEnteroPositivo("Codigo: ");
 
         // no permiten dos paquetes con el mismo codigo
@@ -111,7 +113,8 @@ public class MenuConsola {
 
         Paquete nuevo = new Paquete(codigo, destinatario, origen, destino, peso, prioridad, "Pendiente");
         lista.insertar(nuevo);
-        System.out.println("Paquete regitrado correctamente");
+        System.out.println();
+        System.out.println("Paquete registrado correctamente");
     }
 
     private void mostrarPaquetes() {
@@ -119,7 +122,9 @@ public class MenuConsola {
         if (lista.estaVacia()) {
             System.out.println("No hay paquetes registrados.");
         } else {
+            System.out.println();
             System.out.println("--- Paquetes registrados ---");
+            System.out.println();
             lista.mostrar();
         }
     }
@@ -259,7 +264,7 @@ public class MenuConsola {
     private int leerEntero(String mensaje) {
         //Pide un numero entero y repite hasta que sea valido.
         while (true) {
-            System.out.println(mensaje);
+            System.out.print(mensaje);
             String texto = teclado.nextLine().trim();
             try {
                 return Integer.parseInt(texto);
@@ -283,7 +288,7 @@ public class MenuConsola {
     private double leerDecimal(String mensaje) {
         //Pide un decimal mayor que cero.
         while (true) {
-            System.out.println(mensaje);
+            System.out.print(mensaje);
             String texto = teclado.nextLine().trim();
             try {
                 double valor = Double.parseDouble(texto);
@@ -300,7 +305,7 @@ public class MenuConsola {
     private String leerTexto(String mensaje) {
         //Pide un texto que no este vacio.
         while (true) {
-            System.out.println(mensaje);
+            System.out.print(mensaje);
             String texto = teclado.nextLine().trim();
             if (!texto.isEmpty()) {
                 return texto;
